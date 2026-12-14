@@ -1,7 +1,9 @@
 # coding-project-template
 
-# Paradise Nursery
+# Paradise Nursery Store
 
-Repositorio: `e-plantShopping`
+Repositorio: e-plantShopping
 
-Aplicación web de carrito de compras en React para explorar plantas, agregarlas al carrito y gestionar cantidades
+App web de carrito de compras en React para explorar y comprar plantas, agregarlas al carrito y elegir las cantidades que quieras, ademas de poder ver el total de la compra
+
+Se despliega en GitHub Pages desde este repositorio
