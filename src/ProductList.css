@@ -1,16 +1,14 @@
-/* Reset some default styles */
+
 body, h1, ul {
     margin: 0;
     padding: 0;
 }
 
-/* Set a background color */
 body {
     font-family: Arial, sans-serif;
     background-color: #f0f0f0;
 }
 
-/* Navbar */
 .navbar {
     background-color: #4CAF50;
     color: #fff !important;
@@ -19,8 +17,6 @@ body {
     justify-content: space-between;
     align-items: center;
     font-size: 20px;
-    position: relative;
-    z-index: 10;
 }
 
 .navbar .ul {
@@ -40,13 +36,10 @@ body {
     text-decoration: none;
 }
 
-/* Contenedor general para tapar cualquier fondo previo */
 .plants-wrapper {
     background-color: #f0f0f0;
     min-height: 100vh;
     padding: 20px 30px;
-    position: relative;
-    z-index: 2;
 }
 
 .category-heading {
@@ -55,21 +48,16 @@ body {
     color: #222;
 }
 
-/* Product Grid (3 tarjetas por fila en pantallas grandes) */
 .product-grid,
 .product-list {
     display: flex;
     flex-wrap: wrap;
     gap: 24px;
-    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    align-items: stretch;
     justify-content: center;
     padding: 10px 0 30px;
 }
-
-/* Product Card */
 .product-card {
     flex: 0 1 calc(33.333% - 24px);
     min-width: 260px;
@@ -84,14 +72,11 @@ body {
     flex-direction: column;
     justify-content: space-between;
     box-sizing: border-box;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
-/* Hover effect */
 .product-card:hover {
-    transform: translateY(-4px);
-    transition: transform 0.25s ease-in-out;
-    z-index: 1;
+    transform: translateY(-3px);
+    transition: transform 0.2s ease;
 }
 
 .product-card img,
@@ -120,13 +105,9 @@ body {
     border: none;
     color: white;
     padding: 10px 20px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
     font-size: 16px;
     border-radius: 5px;
     margin-top: 10px;
-    transition: background-color 0.3s ease;
     cursor: pointer;
 }
 
@@ -134,14 +115,12 @@ body {
 .product-button:hover {
     background-color: #45a049;
 }
-
 .product-card button:disabled,
 .product-button.added-to-cart {
     background-color: #808080;
     cursor: not-allowed;
 }
 
-/* Sale badge */
 .product-card::before {
     content: "SALE";
     background-color: #e74c3c;
@@ -207,7 +186,6 @@ body {
     font-weight: bold;
     color: white;
 }
-
 .plantname_heading {
     display: flex;
     align-items: center;
@@ -223,7 +201,6 @@ body {
     border-right: none;
 }
 
-/* Media Queries */
 @media (max-width: 1024px) {
     .product-card {
         flex: 0 1 calc(50% - 24px);
