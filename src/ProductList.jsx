@@ -23,7 +23,7 @@ function ProductList({ onHomeClick }) {
                     name: "Spider Plant",
                     image: "https://cdn.pixabay.com/photo/2018/07/11/06/47/chlorophytum-3530413_1280.jpg",
                     description: "Filters formaldehyde and xylene from the air.",
-                    cost: "$12"
+                    cost: "$13"
                 },
                 {
                     name: "Peace Lily",
@@ -46,7 +46,7 @@ function ProductList({ onHomeClick }) {
                 {
                     name: "English Ivy",
                     image: "https://cdn.pixabay.com/photo/2017/07/12/12/23/ivy-2496774_1280.jpg",
-                    description: "Reduces airborne mold and purifies indoor air.",
+                    description: "Helps reduce indoor mold spores and freshens the room.",
                     cost: "$14"
                 }
             ]
@@ -99,7 +99,7 @@ function ProductList({ onHomeClick }) {
                     name: "Oregano",
                     image: "https://cdn.pixabay.com/photo/2015/05/30/21/20/oregano-790702_1280.jpg",
                     description: "Contains compounds that can deter certain insects.",
-                    cost: "$10"
+                    cost: "$11"
                 },
                 {
                     name: "Marigold",
@@ -122,7 +122,7 @@ function ProductList({ onHomeClick }) {
                 {
                     name: "Citronella Grass",
                     image: "https://cdn.pixabay.com/photo/2018/05/10/16/57/lemongrass-3388005_1280.jpg",
-                    description: "Strong citrus aroma that naturally keeps mosquitoes away.",
+                    description: "Fresh lemon scent that helps keep bugs away.",
                     cost: "$16"
                 },
                 {
@@ -157,7 +157,7 @@ function ProductList({ onHomeClick }) {
                 {
                     name: "Sage",
                     image: "https://cdn.pixabay.com/photo/2018/06/15/11/16/sage-3476705_1280.jpg",
-                    description: "Supports throat health and cognitive focus.",
+                    description: "Traditional herb often brewed for throat relief.",
                     cost: "$14"
                 },
                 {
@@ -192,7 +192,7 @@ function ProductList({ onHomeClick }) {
                 {
                     name: "Dracaena",
                     image: "https://cdn.pixabay.com/photo/2016/11/19/15/50/plant-1839954_1280.jpg",
-                    description: "Needs infrequent watering and adapts well to indoor lighting.",
+                    description: "Does fine with occasional watering and indirect light.",
                     cost: "$19"
                 },
                 {
@@ -216,8 +216,6 @@ function ProductList({ onHomeClick }) {
             ]
         }
     ];
-
-    // estilos en linea para la barra superior
     const styleObj = {
         backgroundColor: '#4CAF50',
         color: '#fff',
