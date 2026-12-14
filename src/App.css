@@ -113,7 +113,6 @@
 .product-list-container.visible {
   top: 0;
 }
-/* LandingPage.css */
 @media screen and (max-width: 768px) {
   .content {
     flex-direction: column;
@@ -123,9 +122,9 @@
   }
 
   .landing_content {
-    margin-top: 100px; /* Adjust as needed */
+    margin-top: 100px; 
     margin-left: 0;
-    width: 80%; /* Adjust as needed */
+    width: 80%; 
     text-align: center;
   }
 
