@@ -217,6 +217,7 @@ function ProductList({ onHomeClick }) {
         }
     ];
 
+    // estilos en linea para la barra superior
     const styleObj = {
         backgroundColor: '#4CAF50',
         color: '#fff',
