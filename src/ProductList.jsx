@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { addItem } from './CartSlice';
 import './ProductList.css';
@@ -6,8 +6,6 @@ import CartItem from './CartItem';
 
 function ProductList({ onHomeClick }) {
     const [showCart, setShowCart] = useState(false);
-    const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
-    const [addedToCart, setAddedToCart] = useState({});
     const dispatch = useDispatch();
     const cartItems = useSelector((state) => state.cart.items);
 
@@ -46,9 +44,9 @@ function ProductList({ onHomeClick }) {
                     cost: "$17"
                 },
                 {
-                    name: "Aloe Vera",
-                    image: "https://cdn.pixabay.com/photo/2018/04/02/07/42/leaf-3283175_1280.jpg",
-                    description: "Purifies the air and has healing properties for skin.",
+                    name: "English Ivy",
+                    image: "https://cdn.pixabay.com/photo/2017/07/12/12/23/ivy-2496774_1280.jpg",
+                    description: "Reduces airborne mold and purifies indoor air.",
                     cost: "$14"
                 }
             ]
@@ -89,7 +87,7 @@ function ProductList({ onHomeClick }) {
                 {
                     name: "Hyacinth",
                     image: "https://cdn.pixabay.com/photo/2019/04/07/20/20/hyacinth-4110726_1280.jpg",
-                    description: "Hyacinth is a beautiful flowering plant known for its fragrant.",
+                    description: "Hyacinth is a beautiful flowering plant known for its fragrance.",
                     cost: "$22"
                 }
             ]
@@ -98,9 +96,9 @@ function ProductList({ onHomeClick }) {
             category: "Insect Repellent Plants",
             plants: [
                 {
-                    name: "oregano",
+                    name: "Oregano",
                     image: "https://cdn.pixabay.com/photo/2015/05/30/21/20/oregano-790702_1280.jpg",
-                    description: "The oregano plants contains compounds that can deter certain insects.",
+                    description: "Contains compounds that can deter certain insects.",
                     cost: "$10"
                 },
                 {
@@ -122,10 +120,10 @@ function ProductList({ onHomeClick }) {
                     cost: "$9"
                 },
                 {
-                    name: "Lavender",
-                    image: "https://images.unsplash.com/photo-1611909023032-2d6b3134ecba?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-                    description: "Calming scent, used in aromatherapy.",
-                    cost: "$20"
+                    name: "Citronella Grass",
+                    image: "https://cdn.pixabay.com/photo/2018/05/10/16/57/lemongrass-3388005_1280.jpg",
+                    description: "Strong citrus aroma that naturally keeps mosquitoes away.",
+                    cost: "$16"
                 },
                 {
                     name: "Catnip",
@@ -157,9 +155,9 @@ function ProductList({ onHomeClick }) {
                     cost: "$13"
                 },
                 {
-                    name: "Lemon Balm",
-                    image: "https://cdn.pixabay.com/photo/2019/09/16/07/41/balm-4480134_1280.jpg",
-                    description: "Calms nerves and promotes relaxation.",
+                    name: "Sage",
+                    image: "https://cdn.pixabay.com/photo/2018/06/15/11/16/sage-3476705_1280.jpg",
+                    description: "Supports throat health and cognitive focus.",
                     cost: "$14"
                 },
                 {
@@ -192,10 +190,10 @@ function ProductList({ onHomeClick }) {
                     cost: "$10"
                 },
                 {
-                    name: "Snake Plant",
-                    image: "https://cdn.pixabay.com/photo/2021/01/22/06/04/snake-plant-5939187_1280.jpg",
-                    description: "Needs infrequent watering and is resilient to most pests.",
-                    cost: "$15"
+                    name: "Dracaena",
+                    image: "https://cdn.pixabay.com/photo/2016/11/19/15/50/plant-1839954_1280.jpg",
+                    description: "Needs infrequent watering and adapts well to indoor lighting.",
+                    cost: "$19"
                 },
                 {
                     name: "Cast Iron Plant",
@@ -221,22 +219,22 @@ function ProductList({ onHomeClick }) {
 
     const styleObj = {
         backgroundColor: '#4CAF50',
-        color: '#fff!important',
-        padding: '15px',
+        color: '#fff',
+        padding: '15px 30px',
         display: 'flex',
         justifyContent: 'space-between',
-        alignIems: 'center',
+        alignItems: 'center',
         fontSize: '20px',
     };
     const styleObjUl = {
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
-        width: '1100px',
+        gap: '40px',
     };
     const styleA = {
         color: 'white',
-        fontSize: '30px',
+        fontSize: '26px',
         textDecoration: 'none',
     };
 
@@ -247,13 +245,12 @@ function ProductList({ onHomeClick }) {
 
     const handleCartClick = (e) => {
         e.preventDefault();
-        setShowCart(true); // Set showCart to true when cart icon is clicked
+        setShowCart(true);
     };
 
     const handlePlantsClick = (e) => {
         e.preventDefault();
-        setShowPlants(true); // Set showAboutUs to true when "About Us" link is clicked
-        setShowCart(false); // Hide the cart when navigating to About Us
+        setShowCart(false);
     };
 
     const handleContinueShopping = (e) => {
@@ -263,10 +260,10 @@ function ProductList({ onHomeClick }) {
 
     const handleAddToCart = (plant) => {
         dispatch(addItem(plant));
-        setAddedToCart((prev) => ({
-            ...prev,
-            [plant.name]: true,
-        }));
+    };
+
+    const isInCart = (plantName) => {
+        return cartItems.some((item) => item.name === plantName);
     };
 
     const calculateTotalQuantity = () => {
@@ -278,8 +275,8 @@ function ProductList({ onHomeClick }) {
             <div className="navbar" style={styleObj}>
                 <div className="tag">
                     <div className="luxury">
-                        <img src="https://cdn.pixabay.com/photo/2020/08/05/13/12/eco-5465432_1280.png" alt="" />
-                        <a href="/" onClick={(e) => handleHomeClick(e)}>
+                        <img src="https://cdn.pixabay.com/photo/2020/08/05/13/12/eco-5465432_1280.png" alt="Paradise Nursery" />
+                        <a href="/" onClick={handleHomeClick}>
                             <div>
                                 <h3 style={{ color: 'white' }}>Paradise Nursery</h3>
                                 <i style={{ color: 'white' }}>Where Green Meets Serenity</i>
@@ -289,11 +286,11 @@ function ProductList({ onHomeClick }) {
                 </div>
                 <div style={styleObjUl}>
                     <div>
-                        <a href="#" onClick={(e) => handlePlantsClick(e)} style={styleA}>Plants</a>
+                        <a href="#" onClick={handlePlantsClick} style={styleA}>Plants</a>
                     </div>
                     <div>
-                        <a href="#" onClick={(e) => handleCartClick(e)} style={styleA}>
-                            <h1 className='cart' style={{ position: 'relative', display: 'inline-block' }}>
+                        <a href="#" onClick={handleCartClick} style={styleA}>
+                            <h1 className="cart" style={{ position: 'relative', display: 'inline-block' }}>
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" id="IconChangeColor" height="68" width="68">
                                     <rect width="156" height="156" fill="none"></rect>
                                     <circle cx="80" cy="216" r="12"></circle>
@@ -310,26 +307,29 @@ function ProductList({ onHomeClick }) {
             </div>
 
             {!showCart ? (
-                <div>
+                <div className="plants-wrapper">
                     {plantsArray.map((categoryObj) => (
                         <div key={categoryObj.category}>
-                            <h2>{categoryObj.category}</h2>
+                            <h2 className="category-heading">{categoryObj.category}</h2>
                             <div className="product-grid">
-                                {categoryObj.plants.map((plant) => (
-                                    <div key={plant.name} className="product-card">
-                                        <img src={plant.image} alt={plant.name} />
-                                        <h3>{plant.name}</h3>
-                                        <p>{plant.description}</p>
-                                        <p>{plant.cost}</p>
-                                        <button
-                                            disabled={!!addedToCart[plant.name]}
-                                            style={{ backgroundColor: addedToCart[plant.name] ? '#808080' : '#4CAF50' }}
-                                            onClick={() => handleAddToCart(plant)}
-                                        >
-                                            {addedToCart[plant.name] ? 'Added to Cart' : 'Add to Cart'}
-                                        </button>
-                                    </div>
-                                ))}
+                                {categoryObj.plants.map((plant) => {
+                                    const added = isInCart(plant.name);
+                                    return (
+                                        <div key={plant.name} className="product-card">
+                                            <img src={plant.image} alt={plant.name} />
+                                            <h3 className="product-title">{plant.name}</h3>
+                                            <p>{plant.description}</p>
+                                            <p className="product-price">{plant.cost}</p>
+                                            <button
+                                                disabled={added}
+                                                style={{ backgroundColor: added ? '#808080' : '#4CAF50' }}
+                                                onClick={() => handleAddToCart(plant)}
+                                            >
+                                                {added ? 'Added to Cart' : 'Add to Cart'}
+                                            </button>
+                                        </div>
+                                    );
+                                })}
                             </div>
                         </div>
                     ))}
