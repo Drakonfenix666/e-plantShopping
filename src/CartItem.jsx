@@ -80,6 +80,4 @@ const CartItem = ({ onContinueShopping }) => {
 };
 
 export default CartItem;
-```[cite: 17, 19, 20]
 
-Pégalo en `src/CartItem.jsx`, guarda con `Ctrl + S` y responde **ok** cuando quede listo para pasar a la **Tarea 4**[cite: 5, 21].
